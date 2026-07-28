@@ -1,12 +1,14 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     output: "export",
-   
-        compiler: {
-          // Enables the styled-components SWC transform
-          styledComponents: true
-        }
-      
+   experimental: {
+      useTypeScriptCli: true
+    },
+    compiler: {
+      // Enables the styled-components SWC transform
+      styledComponents: true
+    }
+  
 };
 
 
