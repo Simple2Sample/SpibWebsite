@@ -14,12 +14,12 @@
   },
   "dependencies": {
     "bootstrap": "^5.3.8",
-    "next": "^16.2.12",
+    "next": "^16.4.2",
     "react": "^19",
     "react-bootstrap": "^2.10.10",
     "react-dom": "^19",
     "react-swipeable": "^7.0.2",
-    "styled-components": "^6.4.4"
+    "styled-components": "^6.6.0"
   },
   "devDependencies": {
     "@types/node": "^26",
@@ -27,8 +27,11 @@
     "@types/react-dom": "^19",
     "@types/styled-components": "^5.1.36",
     "eslint": "^10",
-    "eslint-config-next": "16.2.12",
-    "prettier": "3.9.6",
+    "eslint-config-next": "16.4.2",
+    "prettier": "3.9.10",
     "typescript": "^7"
+  },
+  "allowScripts": {
+    "unrs-resolver@1.12.2": true
   }
 }
