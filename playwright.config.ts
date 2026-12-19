@@ -20,8 +20,10 @@ export default defineConfig({
     viewport: { width: 1280, height: 1024 },
     colorScheme: "light",
     reducedMotion: "reduce",
-    // Allow a tiny amount of pixel difference (anti-aliasing noise etc.)
-    // before a screenshot comparison fails.
+  },
+  // Allow a tiny amount of pixel difference (anti-aliasing noise etc.)
+  // before a screenshot comparison fails.
+  expect: {
     toHaveScreenshot: { maxDiffPixelRatio: 0.01 },
   },
   projects: [
