@@ -30,6 +30,16 @@ const ImageContainer = styled.div`
 grid-column: 1/-1;
 grid-row: 1/-1;
 height: 100%;
+/* Clip the image to the card's rounded top corners so no background
+   can peek through as white slivers at the corners. */
+overflow: hidden;
+border-radius: 6px 6px 0 0;
+/* The ::after fade is positioned against this container, so it must
+   establish its own positioning context. */
+position: relative;
+/* Paint the fade above the image so the gradient covers the image's
+   rounded corner arcs instead of leaving light slivers behind it. */
+isolation: isolate;
 &::after {
     content: '';
     position: absolute;
@@ -39,15 +49,14 @@ height: 100%;
     height: 70%; /* Adjust the height as needed */
     background: linear-gradient(to top, rgba(0, 0, 0, 1), transparent); /* Adjust the gradient as needed */
     pointer-events: none; /* Ensure the overlay doesn't interfere with interactions */
+    z-index: 1;
   }
 `;
 
 const StyledImg = styled.img`
+display: block;
 height: 100%;
 object-fit:cover;
-border-top-left-radius: 5px;
-border-top-right-radius: 5px;
-
 `;
 
 const StyledText = styled.h3`

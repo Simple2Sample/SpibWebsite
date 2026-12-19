@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 3100;
+const PORT = Number(process.env.E2E_PORT ?? 3100);
 const BASE_URL = `http://localhost:${PORT}`;
 
 export default defineConfig({
@@ -17,7 +17,7 @@ export default defineConfig({
     // - fixed viewport so screenshots have a stable size
     // - light color scheme so OS dark mode doesn't change the render
     // - reduced motion so CSS animations/transitions don't cause flaky diffs
-    viewport: { width: 1280, height: 720 },
+    viewport: { width: 1280, height: 1024 },
     colorScheme: "light",
     reducedMotion: "reduce",
     // Allow a tiny amount of pixel difference (anti-aliasing noise etc.)

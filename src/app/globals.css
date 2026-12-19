@@ -38,10 +38,16 @@
   --callout-border-rgb: 172, 175, 176;
   --card-rgb: 180, 185, 188;
   --card-border-rgb: 131, 134, 135;
+
+  /* Theme tokens: light is the default. ?dark / ?light query strings set
+     data-theme on <html> (see themeManager.tsx) to override the OS preference. */
+  --divider-bg: #ffffff;
+  --divider-fade: rgba(0, 0, 0, 0.15);
+  --logo-filter: none;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --foreground-rgb: 255, 255, 255;
     --background-start-rgb: 0, 0, 0;
     --background-end-rgb: 0, 0, 0;
@@ -70,6 +76,10 @@
     --callout-border-rgb: 108, 108, 108;
     --card-rgb: 100, 100, 100;
     --card-border-rgb: 200, 200, 200;
+
+    --divider-bg: #f8f9fa;
+    --divider-fade: rgba(0, 0, 0, 1);
+    --logo-filter: invert(1);
   }
 }
 
@@ -168,7 +178,30 @@ a {
 }
 
 @media (prefers-color-scheme: dark) {
-  html {
+  html:not([data-theme="light"]) {
     color-scheme: dark;
   }
+}
+
+/* Explicit ?dark override: force dark theme tokens even on a light-mode OS.
+   Same values as the prefers-color-scheme: dark block above. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 0, 0, 0;
+  --background-end-rgb: 0, 0, 0;
+  --divider-bg: #f8f9fa;
+  --divider-fade: rgba(0, 0, 0, 1);
+  --logo-filter: invert(1);
+}
+
+/* Explicit ?light override: force light theme tokens even on a dark-mode OS */
+html[data-theme="light"] {
+  color-scheme: light;
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+  --divider-bg: #ffffff;
+  --divider-fade: rgba(0, 0, 0, 0.15);
+  --logo-filter: none;
 }

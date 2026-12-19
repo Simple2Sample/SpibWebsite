@@ -6,9 +6,10 @@ width: 100%;
 grid-column: 1 / -1;
 grid-row: 3;
 align-self: flex-start;
-// add opacity on the top and bottom
-background: linear-gradient(0deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 80%, rgba(0,0,0,1) 100%);
-background-color: #f8f9fa;
+/* Theme colors come from CSS variables in globals.css, which resolve the
+   OS preference and the ?dark / ?light override in one place. */
+background-color: var(--divider-bg);
+background-image: linear-gradient(0deg, var(--divider-fade) 0%, transparent 80%, var(--divider-fade) 100%);
 `;
 
 const Divider = () => {

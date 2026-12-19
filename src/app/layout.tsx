@@ -1,5 +1,6 @@
 import { Inter } from "next/font/google";
 import Providers from '@/components/providers';
+import ThemeManager from '@/components/themeManager';
 import { Metadata, Viewport } from 'next';
 import "./globals.css";
 
@@ -36,9 +37,9 @@ export default function RootLayout({
 
 
   return (
-    <html lang="en">
-
+    <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
+        <ThemeManager />
         <Providers>
           {children}
           </Providers>
