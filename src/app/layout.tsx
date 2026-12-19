@@ -1,4 +1,3 @@
-import 'bootstrap/dist/css/bootstrap.css';
 import { Inter } from "next/font/google";
 import Providers from '@/components/providers';
 import { Metadata, Viewport } from 'next';

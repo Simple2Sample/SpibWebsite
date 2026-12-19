@@ -13,12 +13,15 @@ type CardProps = CardContainerProps &{
   openInNewTab: boolean;
 };
 const CardContainer= styled.div<CardContainerProps>`
+position: relative;
+overflow: hidden;
 display: grid;
-background-color: rgba(var(--bs-body-bg-rgb), var(--bs-bg-opacity));
+background-color: #f8f9fa;
 grid-template-rows: 3fr 1fr;
 grid-template-columns: 1fr 1fr;
 height: 384px;
-border:none;
+border: 0;
+border-radius: 6px;
 width: 256px;
 margin-bottom: 16px;
 
@@ -42,7 +45,8 @@ height: 100%;
 const StyledImg = styled.img`
 height: 100%;
 object-fit:cover;
-
+border-top-left-radius: 5px;
+border-top-right-radius: 5px;
 
 `;
 
@@ -53,6 +57,7 @@ align-content: center;
 text-align: center;
 grid-column: 1/-1;
 grid-row: 2;
+margin-bottom: 0;
 
 
 `;
@@ -62,10 +67,10 @@ const CardComponent: React.FC<CardProps> = (props) => {
 
   return (
     <a target={props.openInNewTab ? "_blank" : ''} href={props.linkToPage}>
-   <CardContainer className='bg-light card' >
-   <ImageContainer> <StyledImg className="bd-placeholder-img card-img-top" width="100%" height="225" src={props.image} role="img" aria-label="Placeholder: Thumbnail" ></StyledImg>
+   <CardContainer>
+   <ImageContainer> <StyledImg width="100%" height="225" src={props.image} role="img" aria-label="Placeholder: Thumbnail" ></StyledImg>
    </ImageContainer>
-      <StyledText className="card-text">{props.text}</StyledText>
+      <StyledText>{props.text}</StyledText>
        
   
 

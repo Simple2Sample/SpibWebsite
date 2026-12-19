@@ -10,8 +10,11 @@ const Content = styled.div`
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 1fr;
-  justify-content: center;
+  justify-content: space-around;
   align-items: center;
+  width: 100%;
+  margin-left: -12px;
+  margin-right: -12px;
 `;
 
 const TextWrapper = styled.div`
@@ -100,6 +103,12 @@ const StyledContactInfo = styled.p`
 
     const StyledText = styled.p`
     opacity: 0.8;
+    margin-bottom: 1rem;
+    `;
+
+const StyledCaption = styled.p`
+    color: #0dcaf0;
+    margin: 8px;
     `;
 
 const AboutMePage = () => {
@@ -107,12 +116,12 @@ const AboutMePage = () => {
     <main className={styles.main}>
       <MainPageGrid>
         <Navbar />
-        <Content className="row align-items-center justify-content-around flex-row-reverse">
+        <Content>
         <TextWrapper>
       
-            <div className="about-text">
-              <h3 className="dark-color">{`Hey there!`}</h3>
-              <h4 className="theme-color">{`My name is Simple Sæmple (aka Simon / Simple)`}</h4>
+            <div>
+              <h3>{`Hey there!`}</h3>
+              <h4>{`My name is Simple Sæmple (aka Simon / Simple)`}</h4>
               <StyledText>
                 {`I'm a horse artist from Norway, mainly focusing on creating art of the pegasus Spitfire from the My Little Pony series. 
                 Currently I work as a full time web developer while also having a civil engineering degree in robotics. 
@@ -127,7 +136,7 @@ const AboutMePage = () => {
               </StyledText>
       
             </div>
-                <h4 className="theme-color">Contact me:</h4>
+                <h4>Contact me:</h4>
             <ContactContainer>
                <SocialsContainer> <StyledSVG src={"/discord.svg"} />
                 <StyledContactInfo>SimpleSaemple</StyledContactInfo></SocialsContainer>
@@ -140,9 +149,9 @@ const AboutMePage = () => {
               <ImageWrapper>
                 <StyledImage src="/SimpleSaemple.png" />
               </ImageWrapper>
-              <p className="text-info m-2">
+              <StyledCaption>
                 My OC, Simple Sæmple. Art by lRusu
-              </p>
+              </StyledCaption>
       
             </ImageContainer>
       
